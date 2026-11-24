@@ -21,15 +21,47 @@
       "stato": "Programmata",
       "esercizi": [
         {
-          "nome": "Squat corpo libero",
-          "gruppo": "Gambe",
+          "nome": "Cable rope Push down",
+          "gruppo": "Tricipiti",
           "serie": 4,
           "ripetizioni": 12,
-          "carico": 0,
+          "carico": 13.5,
           "tempoSecondi": null
         },
         {
-          "nome": "Leg Extension",
+          "nome": "French press cavo alto",
+          "gruppo": "Tricipiti",
+          "serie": 4,
+          "ripetizioni": 12,
+          "carico": 13.5,
+          "tempoSecondi": null
+        },
+        {
+          "nome": "Panca presa stretta bilancere",
+          "gruppo": "Tricipiti",
+          "serie": 4,
+          "ripetizioni": 12,
+          "carico": 10,
+          "tempoSecondi": null
+        },
+        {
+          "nome": "Lat Machine presa larga",
+          "gruppo": "Dorsali",
+          "serie": 4,
+          "ripetizioni": 12,
+          "carico": 45,
+          "tempoSecondi": null
+        },
+        {
+          "nome": "Lat Machine triangolo",
+          "gruppo": "Dorsali",
+          "serie": 4,
+          "ripetizioni": 12,
+          "carico": 45,
+          "tempoSecondi": null
+        },
+        {
+          "nome": "Leg Curl",
           "gruppo": "Gambe",
           "serie": 4,
           "ripetizioni": 12,
@@ -37,52 +69,20 @@
           "tempoSecondi": null
         },
         {
-          "nome": "Leg Curl sdraiato",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 26.8,
-          "tempoSecondi": null
-        },
-        {
           "nome": "Leg press normale",
           "gruppo": "Gambe",
           "serie": 4,
           "ripetizioni": 12,
-          "carico": 30,
+          "carico": 20,
           "tempoSecondi": null
         },
         {
-          "nome": "Calf in piedi",
-          "gruppo": "Gambe",
+          "nome": "Iperestensioni",
+          "gruppo": "Lombari",
           "serie": 4,
           "ripetizioni": 12,
-          "carico": 30,
+          "carico": 5,
           "tempoSecondi": null
-        },
-        {
-          "nome": "Squat bulgaro con bilancere",
-          "gruppo": "Glutei",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 10,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Addominal Machine",
-          "gruppo": "Addominali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 59,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Plank",
-          "gruppo": "Addominali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 0,
-          "tempoSecondi": 30
         }
       ]
     },
@@ -100,860 +100,6 @@
       "zonaFC": "Z2",
       "rpeTarget": 6,
       "stato": "Programmata"
-    },
-    {
-      "data": "2026-11-01",
-      "tipo": "palestra",
-      "numeroCiclo": 3,
-      "nomeSeduta": "Variante C",
-      "serie": 4,
-      "repsRange": "6-12",
-      "stato": "Programmata",
-      "esercizi": [
-        {
-          "nome": "Chest Press",
-          "gruppo": "Pettorali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 29,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Panca Inclinata bilancere",
-          "gruppo": "Pettorali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 15,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Pulley row triangolo",
-          "gruppo": "Dorsali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 39,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Rear Delt",
-          "gruppo": "Dorsali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 39,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Shoulder press",
-          "gruppo": "Spalle",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 18,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Cable rope face pulls",
-          "gruppo": "Spalle",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 15.8,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Curl a Martello",
-          "gruppo": "Bicipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 8,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Curl Cavo basso (ercolina)",
-          "gruppo": "Bicipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 15.8,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "French press cavo alto",
-          "gruppo": "Tricipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 13.5,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Push down inverso",
-          "gruppo": "Tricipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 18,
-          "tempoSecondi": null
-        }
-      ]
-    },
-    {
-      "data": "2026-11-03",
-      "tipo": "palestra",
-      "numeroCiclo": 4,
-      "nomeSeduta": "Variante D",
-      "serie": 4,
-      "repsRange": "6-12",
-      "stato": "Programmata",
-      "esercizi": [
-        {
-          "nome": "Machine Abductor",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 29,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Machine Adductor",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 29,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Leg press piedi stretti",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 20,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Leg Extension",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 23,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Squat bulgaro con bilancere",
-          "gruppo": "Glutei",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 10,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Iperestensioni",
-          "gruppo": "Lombari",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 5,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Calf in piedi",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 20,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Woodchopper al cavo",
-          "gruppo": "Addominali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 15,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Russian Twist",
-          "gruppo": "Addominali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 10,
-          "tempoSecondi": null
-        }
-      ]
-    },
-    {
-      "data": "2026-11-06",
-      "tipo": "palestra",
-      "numeroCiclo": 1,
-      "nomeSeduta": "Variante A",
-      "serie": 4,
-      "repsRange": "6-12",
-      "stato": "Programmata",
-      "esercizi": [
-        {
-          "nome": "Panca Piana bilancere",
-          "gruppo": "Pettorali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 25,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Croci Manubri panca piana",
-          "gruppo": "Pettorali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 12,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Lat Machine presa larga",
-          "gruppo": "Dorsali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 45,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Lat Machine triangolo",
-          "gruppo": "Dorsali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 45,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Alzate laterali - Macchinario",
-          "gruppo": "Spalle",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 45,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Machine reverse fly",
-          "gruppo": "Spalle",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 52,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Bil. Ang. presa larga",
-          "gruppo": "Bicipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 10,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Panca Scott",
-          "gruppo": "Bicipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 32,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Push down Ercolina",
-          "gruppo": "Tricipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 25,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Cable rope Push down",
-          "gruppo": "Tricipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 13.5,
-          "tempoSecondi": null
-        }
-      ]
-    },
-    {
-      "data": "2026-11-08",
-      "tipo": "palestra",
-      "numeroCiclo": 2,
-      "nomeSeduta": "Variante B",
-      "serie": 4,
-      "repsRange": "6-12",
-      "stato": "Programmata",
-      "esercizi": [
-        {
-          "nome": "Squat corpo libero",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 0,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Leg Extension",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 29,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Leg Curl sdraiato",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 26.8,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Leg press normale",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 30,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Calf in piedi",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 30,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Squat bulgaro con bilancere",
-          "gruppo": "Glutei",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 10,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Addominal Machine",
-          "gruppo": "Addominali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 59,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Plank",
-          "gruppo": "Addominali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 0,
-          "tempoSecondi": 30
-        }
-      ]
-    },
-    {
-      "data": "2026-11-10",
-      "tipo": "palestra",
-      "numeroCiclo": 3,
-      "nomeSeduta": "Variante C",
-      "serie": 4,
-      "repsRange": "6-12",
-      "stato": "Programmata",
-      "esercizi": [
-        {
-          "nome": "Chest Press",
-          "gruppo": "Pettorali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 29,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Panca Inclinata bilancere",
-          "gruppo": "Pettorali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 15,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Pulley row triangolo",
-          "gruppo": "Dorsali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 39,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Rear Delt",
-          "gruppo": "Dorsali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 39,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Shoulder press",
-          "gruppo": "Spalle",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 18,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Cable rope face pulls",
-          "gruppo": "Spalle",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 15.8,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Curl a Martello",
-          "gruppo": "Bicipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 8,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Curl Cavo basso (ercolina)",
-          "gruppo": "Bicipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 15.8,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "French press cavo alto",
-          "gruppo": "Tricipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 13.5,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Push down inverso",
-          "gruppo": "Tricipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 18,
-          "tempoSecondi": null
-        }
-      ]
-    },
-    {
-      "data": "2026-11-13",
-      "tipo": "palestra",
-      "numeroCiclo": 4,
-      "nomeSeduta": "Variante D",
-      "serie": 4,
-      "repsRange": "6-12",
-      "stato": "Programmata",
-      "esercizi": [
-        {
-          "nome": "Machine Abductor",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 29,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Machine Adductor",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 29,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Leg press piedi stretti",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 20,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Leg Extension",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 23,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Squat bulgaro con bilancere",
-          "gruppo": "Glutei",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 10,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Iperestensioni",
-          "gruppo": "Lombari",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 5,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Calf in piedi",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 20,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Woodchopper al cavo",
-          "gruppo": "Addominali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 15,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Russian Twist",
-          "gruppo": "Addominali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 10,
-          "tempoSecondi": null
-        }
-      ]
-    },
-    {
-      "data": "2026-11-15",
-      "tipo": "palestra",
-      "numeroCiclo": 1,
-      "nomeSeduta": "Variante A",
-      "serie": 4,
-      "repsRange": "6-12",
-      "stato": "Programmata",
-      "esercizi": [
-        {
-          "nome": "Panca Piana bilancere",
-          "gruppo": "Pettorali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 25,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Croci Manubri panca piana",
-          "gruppo": "Pettorali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 12,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Lat Machine presa larga",
-          "gruppo": "Dorsali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 45,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Lat Machine triangolo",
-          "gruppo": "Dorsali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 45,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Alzate laterali - Macchinario",
-          "gruppo": "Spalle",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 45,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Machine reverse fly",
-          "gruppo": "Spalle",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 52,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Bil. Ang. presa larga",
-          "gruppo": "Bicipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 10,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Panca Scott",
-          "gruppo": "Bicipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 32,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Push down Ercolina",
-          "gruppo": "Tricipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 25,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Cable rope Push down",
-          "gruppo": "Tricipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 13.5,
-          "tempoSecondi": null
-        }
-      ]
-    },
-    {
-      "data": "2026-11-17",
-      "tipo": "palestra",
-      "numeroCiclo": 2,
-      "nomeSeduta": "Variante B",
-      "serie": 4,
-      "repsRange": "6-12",
-      "stato": "Programmata",
-      "esercizi": [
-        {
-          "nome": "Squat corpo libero",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 0,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Leg Extension",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 29,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Leg Curl sdraiato",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 26.8,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Leg press normale",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 30,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Calf in piedi",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 30,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Squat bulgaro con bilancere",
-          "gruppo": "Glutei",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 10,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Addominal Machine",
-          "gruppo": "Addominali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 59,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Plank",
-          "gruppo": "Addominali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 0,
-          "tempoSecondi": 30
-        }
-      ]
-    },
-    {
-      "data": "2026-11-20",
-      "tipo": "palestra",
-      "numeroCiclo": 3,
-      "nomeSeduta": "Variante C",
-      "serie": 4,
-      "repsRange": "6-12",
-      "stato": "Programmata",
-      "esercizi": [
-        {
-          "nome": "Chest Press",
-          "gruppo": "Pettorali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 29,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Panca Inclinata bilancere",
-          "gruppo": "Pettorali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 15,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Pulley row triangolo",
-          "gruppo": "Dorsali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 39,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Rear Delt",
-          "gruppo": "Dorsali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 39,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Shoulder press",
-          "gruppo": "Spalle",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 18,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Cable rope face pulls",
-          "gruppo": "Spalle",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 15.8,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Curl a Martello",
-          "gruppo": "Bicipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 8,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Curl Cavo basso (ercolina)",
-          "gruppo": "Bicipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 15.8,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "French press cavo alto",
-          "gruppo": "Tricipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 13.5,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Push down inverso",
-          "gruppo": "Tricipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 18,
-          "tempoSecondi": null
-        }
-      ]
-    },
-    {
-      "data": "2026-11-22",
-      "tipo": "palestra",
-      "numeroCiclo": 4,
-      "nomeSeduta": "Variante D",
-      "serie": 4,
-      "repsRange": "6-12",
-      "stato": "Programmata",
-      "esercizi": [
-        {
-          "nome": "Machine Abductor",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 29,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Machine Adductor",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 29,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Leg press piedi stretti",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 20,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Leg Extension",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 23,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Squat bulgaro con bilancere",
-          "gruppo": "Glutei",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 10,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Iperestensioni",
-          "gruppo": "Lombari",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 5,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Calf in piedi",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 20,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Woodchopper al cavo",
-          "gruppo": "Addominali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 15,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Russian Twist",
-          "gruppo": "Addominali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 10,
-          "tempoSecondi": null
-        }
-      ]
     },
     {
       "data": "2026-11-24",
@@ -977,7 +123,82 @@
           "gruppo": "Pettorali",
           "serie": 4,
           "ripetizioni": 12,
-          "carico": 12,
+          "carico": 14,
+          "tempoSecondi": null
+        },
+        {
+          "nome": "Chest Press",
+          "gruppo": "Pettorali",
+          "serie": 4,
+          "ripetizioni": 12,
+          "carico": 29,
+          "tempoSecondi": null
+        },
+        {
+          "nome": "Bil. Ang. presa larga",
+          "gruppo": "Bicipiti",
+          "serie": 4,
+          "ripetizioni": 12,
+          "carico": 12.5,
+          "tempoSecondi": null
+        },
+        {
+          "nome": "Panca Scott",
+          "gruppo": "Bicipiti",
+          "serie": 4,
+          "ripetizioni": 12,
+          "carico": 32,
+          "tempoSecondi": null
+        },
+        {
+          "nome": "Alzate laterali - Macchinario",
+          "gruppo": "Spalle",
+          "serie": 4,
+          "ripetizioni": 12,
+          "carico": 45,
+          "tempoSecondi": null
+        },
+        {
+          "nome": "Machine reverse fly",
+          "gruppo": "Spalle",
+          "serie": 4,
+          "ripetizioni": 12,
+          "carico": 52,
+          "tempoSecondi": null
+        }
+      ]
+    },
+    {
+      "data": "2026-11-26",
+      "tipo": "palestra",
+      "numeroCiclo": 2,
+      "nomeSeduta": "Variante B",
+      "serie": 4,
+      "repsRange": "6-12",
+      "stato": "Programmata",
+      "esercizi": [
+        {
+          "nome": "Cable rope Push down",
+          "gruppo": "Tricipiti",
+          "serie": 4,
+          "ripetizioni": 12,
+          "carico": 13.5,
+          "tempoSecondi": null
+        },
+        {
+          "nome": "French press cavo alto",
+          "gruppo": "Tricipiti",
+          "serie": 4,
+          "ripetizioni": 12,
+          "carico": 13.5,
+          "tempoSecondi": null
+        },
+        {
+          "nome": "Panca presa stretta bilancere",
+          "gruppo": "Tricipiti",
+          "serie": 4,
+          "ripetizioni": 12,
+          "carico": 10,
           "tempoSecondi": null
         },
         {
@@ -997,74 +218,7 @@
           "tempoSecondi": null
         },
         {
-          "nome": "Alzate laterali - Macchinario",
-          "gruppo": "Spalle",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 45,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Machine reverse fly",
-          "gruppo": "Spalle",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 52,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Bil. Ang. presa larga",
-          "gruppo": "Bicipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 10,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Panca Scott",
-          "gruppo": "Bicipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 32,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Push down Ercolina",
-          "gruppo": "Tricipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 25,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Cable rope Push down",
-          "gruppo": "Tricipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 13.5,
-          "tempoSecondi": null
-        }
-      ]
-    },
-    {
-      "data": "2026-11-27",
-      "tipo": "palestra",
-      "numeroCiclo": 2,
-      "nomeSeduta": "Variante B",
-      "serie": 4,
-      "repsRange": "6-12",
-      "stato": "Programmata",
-      "esercizi": [
-        {
-          "nome": "Squat corpo libero",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 0,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Leg Extension",
+          "nome": "Leg Curl",
           "gruppo": "Gambe",
           "serie": 4,
           "ripetizioni": 12,
@@ -1072,52 +226,20 @@
           "tempoSecondi": null
         },
         {
-          "nome": "Leg Curl sdraiato",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 26.8,
-          "tempoSecondi": null
-        },
-        {
           "nome": "Leg press normale",
           "gruppo": "Gambe",
           "serie": 4,
           "ripetizioni": 12,
-          "carico": 30,
+          "carico": 20,
           "tempoSecondi": null
         },
         {
-          "nome": "Calf in piedi",
-          "gruppo": "Gambe",
+          "nome": "Iperestensioni",
+          "gruppo": "Lombari",
           "serie": 4,
           "ripetizioni": 12,
-          "carico": 30,
+          "carico": 5,
           "tempoSecondi": null
-        },
-        {
-          "nome": "Squat bulgaro con bilancere",
-          "gruppo": "Glutei",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 10,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Addominal Machine",
-          "gruppo": "Addominali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 59,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Plank",
-          "gruppo": "Addominali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 0,
-          "tempoSecondi": 30
         }
       ]
     },
@@ -1131,35 +253,27 @@
       "stato": "Programmata",
       "esercizi": [
         {
-          "nome": "Chest Press",
-          "gruppo": "Pettorali",
+          "nome": "Curl Cavo basso (ercolina)",
+          "gruppo": "Bicipiti",
           "serie": 4,
           "ripetizioni": 12,
-          "carico": 29,
+          "carico": 15.8,
           "tempoSecondi": null
         },
         {
-          "nome": "Panca Inclinata bilancere",
-          "gruppo": "Pettorali",
+          "nome": "Curl Manubri",
+          "gruppo": "Bicipiti",
           "serie": 4,
           "ripetizioni": 12,
-          "carico": 15,
+          "carico": 10,
           "tempoSecondi": null
         },
         {
-          "nome": "Pulley row triangolo",
-          "gruppo": "Dorsali",
+          "nome": "Curl a Martello",
+          "gruppo": "Bicipiti",
           "serie": 4,
           "ripetizioni": 12,
-          "carico": 39,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Rear Delt",
-          "gruppo": "Dorsali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 39,
+          "carico": 8,
           "tempoSecondi": null
         },
         {
@@ -1175,39 +289,23 @@
           "gruppo": "Spalle",
           "serie": 4,
           "ripetizioni": 12,
-          "carico": 15.8,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Curl a Martello",
-          "gruppo": "Bicipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 8,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Curl Cavo basso (ercolina)",
-          "gruppo": "Bicipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 15.8,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "French press cavo alto",
-          "gruppo": "Tricipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 13.5,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Push down inverso",
-          "gruppo": "Tricipiti",
-          "serie": 4,
-          "ripetizioni": 12,
           "carico": 18,
+          "tempoSecondi": null
+        },
+        {
+          "nome": "Panca Inclinata bilancere",
+          "gruppo": "Pettorali",
+          "serie": 4,
+          "ripetizioni": 12,
+          "carico": 15,
+          "tempoSecondi": null
+        },
+        {
+          "nome": "Pec Fly",
+          "gruppo": "Pettorali",
+          "serie": 4,
+          "ripetizioni": 12,
+          "carico": 45,
           "tempoSecondi": null
         }
       ]
@@ -1233,7 +331,77 @@
             "gruppo": "Pettorali",
             "serie": 4,
             "ripetizioni": 12,
-            "carico": 12,
+            "carico": 14,
+            "tempoSecondi": null
+          },
+          {
+            "nome": "Chest Press",
+            "gruppo": "Pettorali",
+            "serie": 4,
+            "ripetizioni": 12,
+            "carico": 29,
+            "tempoSecondi": null
+          },
+          {
+            "nome": "Bil. Ang. presa larga",
+            "gruppo": "Bicipiti",
+            "serie": 4,
+            "ripetizioni": 12,
+            "carico": 12.5,
+            "tempoSecondi": null
+          },
+          {
+            "nome": "Panca Scott",
+            "gruppo": "Bicipiti",
+            "serie": 4,
+            "ripetizioni": 12,
+            "carico": 32,
+            "tempoSecondi": null
+          },
+          {
+            "nome": "Alzate laterali - Macchinario",
+            "gruppo": "Spalle",
+            "serie": 4,
+            "ripetizioni": 12,
+            "carico": 45,
+            "tempoSecondi": null
+          },
+          {
+            "nome": "Machine reverse fly",
+            "gruppo": "Spalle",
+            "serie": 4,
+            "ripetizioni": 12,
+            "carico": 52,
+            "tempoSecondi": null
+          }
+        ]
+      },
+      {
+        "numeroCiclo": 2,
+        "nome": "Variante B",
+        "esercizi": [
+          {
+            "nome": "Cable rope Push down",
+            "gruppo": "Tricipiti",
+            "serie": 4,
+            "ripetizioni": 12,
+            "carico": 13.5,
+            "tempoSecondi": null
+          },
+          {
+            "nome": "French press cavo alto",
+            "gruppo": "Tricipiti",
+            "serie": 4,
+            "ripetizioni": 12,
+            "carico": 13.5,
+            "tempoSecondi": null
+          },
+          {
+            "nome": "Panca presa stretta bilancere",
+            "gruppo": "Tricipiti",
+            "serie": 4,
+            "ripetizioni": 12,
+            "carico": 10,
             "tempoSecondi": null
           },
           {
@@ -1253,69 +421,7 @@
             "tempoSecondi": null
           },
           {
-            "nome": "Alzate laterali - Macchinario",
-            "gruppo": "Spalle",
-            "serie": 4,
-            "ripetizioni": 12,
-            "carico": 45,
-            "tempoSecondi": null
-          },
-          {
-            "nome": "Machine reverse fly",
-            "gruppo": "Spalle",
-            "serie": 4,
-            "ripetizioni": 12,
-            "carico": 52,
-            "tempoSecondi": null
-          },
-          {
-            "nome": "Bil. Ang. presa larga",
-            "gruppo": "Bicipiti",
-            "serie": 4,
-            "ripetizioni": 12,
-            "carico": 10,
-            "tempoSecondi": null
-          },
-          {
-            "nome": "Panca Scott",
-            "gruppo": "Bicipiti",
-            "serie": 4,
-            "ripetizioni": 12,
-            "carico": 32,
-            "tempoSecondi": null
-          },
-          {
-            "nome": "Push down Ercolina",
-            "gruppo": "Tricipiti",
-            "serie": 4,
-            "ripetizioni": 12,
-            "carico": 25,
-            "tempoSecondi": null
-          },
-          {
-            "nome": "Cable rope Push down",
-            "gruppo": "Tricipiti",
-            "serie": 4,
-            "ripetizioni": 12,
-            "carico": 13.5,
-            "tempoSecondi": null
-          }
-        ]
-      },
-      {
-        "numeroCiclo": 2,
-        "nome": "Variante B",
-        "esercizi": [
-          {
-            "nome": "Squat corpo libero",
-            "gruppo": "Gambe",
-            "serie": 4,
-            "ripetizioni": 12,
-            "carico": 0,
-            "tempoSecondi": null
-          },
-          {
-            "nome": "Leg Extension",
+            "nome": "Leg Curl",
             "gruppo": "Gambe",
             "serie": 4,
             "ripetizioni": 12,
@@ -1323,52 +429,20 @@
             "tempoSecondi": null
           },
           {
-            "nome": "Leg Curl sdraiato",
-            "gruppo": "Gambe",
-            "serie": 4,
-            "ripetizioni": 12,
-            "carico": 26.8,
-            "tempoSecondi": null
-          },
-          {
             "nome": "Leg press normale",
             "gruppo": "Gambe",
             "serie": 4,
             "ripetizioni": 12,
-            "carico": 30,
+            "carico": 20,
             "tempoSecondi": null
           },
           {
-            "nome": "Calf in piedi",
-            "gruppo": "Gambe",
+            "nome": "Iperestensioni",
+            "gruppo": "Lombari",
             "serie": 4,
             "ripetizioni": 12,
-            "carico": 30,
+            "carico": 5,
             "tempoSecondi": null
-          },
-          {
-            "nome": "Squat bulgaro con bilancere",
-            "gruppo": "Glutei",
-            "serie": 4,
-            "ripetizioni": 12,
-            "carico": 10,
-            "tempoSecondi": null
-          },
-          {
-            "nome": "Addominal Machine",
-            "gruppo": "Addominali",
-            "serie": 4,
-            "ripetizioni": 12,
-            "carico": 59,
-            "tempoSecondi": null
-          },
-          {
-            "nome": "Plank",
-            "gruppo": "Addominali",
-            "serie": 4,
-            "ripetizioni": 12,
-            "carico": 0,
-            "tempoSecondi": 30
           }
         ]
       },
@@ -1377,35 +451,27 @@
         "nome": "Variante C",
         "esercizi": [
           {
-            "nome": "Chest Press",
-            "gruppo": "Pettorali",
+            "nome": "Curl Cavo basso (ercolina)",
+            "gruppo": "Bicipiti",
             "serie": 4,
             "ripetizioni": 12,
-            "carico": 29,
+            "carico": 15.8,
             "tempoSecondi": null
           },
           {
-            "nome": "Panca Inclinata bilancere",
-            "gruppo": "Pettorali",
+            "nome": "Curl Manubri",
+            "gruppo": "Bicipiti",
             "serie": 4,
             "ripetizioni": 12,
-            "carico": 15,
+            "carico": 10,
             "tempoSecondi": null
           },
           {
-            "nome": "Pulley row triangolo",
-            "gruppo": "Dorsali",
+            "nome": "Curl a Martello",
+            "gruppo": "Bicipiti",
             "serie": 4,
             "ripetizioni": 12,
-            "carico": 39,
-            "tempoSecondi": null
-          },
-          {
-            "nome": "Rear Delt",
-            "gruppo": "Dorsali",
-            "serie": 4,
-            "ripetizioni": 12,
-            "carico": 39,
+            "carico": 8,
             "tempoSecondi": null
           },
           {
@@ -1421,39 +487,23 @@
             "gruppo": "Spalle",
             "serie": 4,
             "ripetizioni": 12,
-            "carico": 15.8,
-            "tempoSecondi": null
-          },
-          {
-            "nome": "Curl a Martello",
-            "gruppo": "Bicipiti",
-            "serie": 4,
-            "ripetizioni": 12,
-            "carico": 8,
-            "tempoSecondi": null
-          },
-          {
-            "nome": "Curl Cavo basso (ercolina)",
-            "gruppo": "Bicipiti",
-            "serie": 4,
-            "ripetizioni": 12,
-            "carico": 15.8,
-            "tempoSecondi": null
-          },
-          {
-            "nome": "French press cavo alto",
-            "gruppo": "Tricipiti",
-            "serie": 4,
-            "ripetizioni": 12,
-            "carico": 13.5,
-            "tempoSecondi": null
-          },
-          {
-            "nome": "Push down inverso",
-            "gruppo": "Tricipiti",
-            "serie": 4,
-            "ripetizioni": 12,
             "carico": 18,
+            "tempoSecondi": null
+          },
+          {
+            "nome": "Panca Inclinata bilancere",
+            "gruppo": "Pettorali",
+            "serie": 4,
+            "ripetizioni": 12,
+            "carico": 15,
+            "tempoSecondi": null
+          },
+          {
+            "nome": "Pec Fly",
+            "gruppo": "Pettorali",
+            "serie": 4,
+            "ripetizioni": 12,
+            "carico": 45,
             "tempoSecondi": null
           }
         ]
@@ -1463,27 +513,27 @@
         "nome": "Variante D",
         "esercizi": [
           {
-            "nome": "Machine Abductor",
-            "gruppo": "Gambe",
+            "nome": "Lat Machine presa inversa",
+            "gruppo": "Dorsali",
             "serie": 4,
             "ripetizioni": 12,
-            "carico": 29,
+            "carico": 36,
             "tempoSecondi": null
           },
           {
-            "nome": "Machine Adductor",
-            "gruppo": "Gambe",
+            "nome": "Lat Machine triangolo",
+            "gruppo": "Dorsali",
             "serie": 4,
             "ripetizioni": 12,
-            "carico": 29,
+            "carico": 45,
             "tempoSecondi": null
           },
           {
-            "nome": "Leg press piedi stretti",
-            "gruppo": "Gambe",
+            "nome": "Pulley row triangolo",
+            "gruppo": "Dorsali",
             "serie": 4,
             "ripetizioni": 12,
-            "carico": 20,
+            "carico": 36,
             "tempoSecondi": null
           },
           {
@@ -1491,31 +541,179 @@
             "gruppo": "Gambe",
             "serie": 4,
             "ripetizioni": 12,
-            "carico": 23,
+            "carico": 29,
             "tempoSecondi": null
           },
           {
-            "nome": "Squat bulgaro con bilancere",
-            "gruppo": "Glutei",
+            "nome": "Squat corpo libero",
+            "gruppo": "Gambe",
+            "serie": 4,
+            "ripetizioni": 12,
+            "carico": 0,
+            "tempoSecondi": null
+          },
+          {
+            "nome": "Push down Ercolina",
+            "gruppo": "Tricipiti",
+            "serie": 4,
+            "ripetizioni": 12,
+            "carico": 20,
+            "tempoSecondi": null
+          },
+          {
+            "nome": "Push down inverso",
+            "gruppo": "Tricipiti",
+            "serie": 4,
+            "ripetizioni": 12,
+            "carico": 15,
+            "tempoSecondi": null
+          },
+          {
+            "nome": "Plank",
+            "gruppo": "Addominali",
+            "serie": 4,
+            "ripetizioni": 12,
+            "carico": 0,
+            "tempoSecondi": 30
+          },
+          {
+            "nome": "Russian Twist",
+            "gruppo": "Addominali",
             "serie": 4,
             "ripetizioni": 12,
             "carico": 10,
             "tempoSecondi": null
-          },
+          }
+        ]
+      },
+      {
+        "numeroCiclo": 5,
+        "nome": "Seduta 5",
+        "esercizi": [
           {
-            "nome": "Iperestensioni",
-            "gruppo": "Lombari",
+            "nome": "Shoulder press",
+            "gruppo": "Spalle",
             "serie": 4,
             "ripetizioni": 12,
-            "carico": 5,
+            "carico": 18,
             "tempoSecondi": null
           },
           {
-            "nome": "Calf in piedi",
+            "nome": "Deltoid Machine",
+            "gruppo": "Spalle",
+            "serie": 4,
+            "ripetizioni": 12,
+            "carico": 45,
+            "tempoSecondi": null
+          },
+          {
+            "nome": "Machine reverse fly",
+            "gruppo": "Spalle",
+            "serie": 4,
+            "ripetizioni": 12,
+            "carico": 52,
+            "tempoSecondi": null
+          },
+          {
+            "nome": "Panca Piana bilancere",
+            "gruppo": "Pettorali",
+            "serie": 4,
+            "ripetizioni": 12,
+            "carico": 25,
+            "tempoSecondi": null
+          },
+          {
+            "nome": "Supine press - presa larga",
+            "gruppo": "Pettorali",
+            "serie": 4,
+            "ripetizioni": 12,
+            "carico": 35,
+            "tempoSecondi": null
+          },
+          {
+            "nome": "Panca Scott",
+            "gruppo": "Bicipiti",
+            "serie": 4,
+            "ripetizioni": 12,
+            "carico": 32,
+            "tempoSecondi": null
+          },
+          {
+            "nome": "Curl Manubri",
+            "gruppo": "Bicipiti",
+            "serie": 4,
+            "ripetizioni": 12,
+            "carico": 10,
+            "tempoSecondi": null
+          }
+        ]
+      },
+      {
+        "numeroCiclo": 6,
+        "nome": "Seduta 6",
+        "esercizi": [
+          {
+            "nome": "Machine Abductor",
+            "gruppo": "Gambe",
+            "serie": 4,
+            "ripetizioni": 12,
+            "carico": 36,
+            "tempoSecondi": null
+          },
+          {
+            "nome": "Machine Adductor",
+            "gruppo": "Gambe",
+            "serie": 4,
+            "ripetizioni": 12,
+            "carico": 36,
+            "tempoSecondi": null
+          },
+          {
+            "nome": "Leg Press",
             "gruppo": "Gambe",
             "serie": 4,
             "ripetizioni": 12,
             "carico": 20,
+            "tempoSecondi": null
+          },
+          {
+            "nome": "Tricipiti al cavo alto",
+            "gruppo": "Tricipiti",
+            "serie": 4,
+            "ripetizioni": 12,
+            "carico": 15,
+            "tempoSecondi": null
+          },
+          {
+            "nome": "Cable rope Push down",
+            "gruppo": "Tricipiti",
+            "serie": 4,
+            "ripetizioni": 12,
+            "carico": 13.5,
+            "tempoSecondi": null
+          },
+          {
+            "nome": "Lat Machine triangolo",
+            "gruppo": "Dorsali",
+            "serie": 4,
+            "ripetizioni": 12,
+            "carico": 45,
+            "tempoSecondi": null
+          },
+          {
+            "nome": "Pulley triangolo",
+            "gruppo": "Dorsali",
+            "serie": 4,
+            "ripetizioni": 12,
+            "carico": 32,
+            "tempoSecondi": null
+          },
+          {
+            "nome": "Addominal Machine",
+            "gruppo": "Addominali",
+            "serie": 4,
+            "ripetizioni": 12,
+            "carico": 59,
             "tempoSecondi": null
           },
           {
@@ -1524,14 +722,6 @@
             "serie": 4,
             "ripetizioni": 12,
             "carico": 15,
-            "tempoSecondi": null
-          },
-          {
-            "nome": "Russian Twist",
-            "gruppo": "Addominali",
-            "serie": 4,
-            "ripetizioni": 12,
-            "carico": 10,
             "tempoSecondi": null
           }
         ]
@@ -1919,5 +1109,5 @@
       }
     ]
   },
-  "dataExport": "2026-10-31T17:51:17.013Z"
+  "dataExport": "2026-11-24T10:14:42.613Z"
 }
