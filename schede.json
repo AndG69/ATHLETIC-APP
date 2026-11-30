@@ -102,7 +102,7 @@
       "stato": "Programmata"
     },
     {
-      "data": "2026-11-28",
+      "data": "2026-11-30",
       "tipo": "palestra",
       "numeroCiclo": 1,
       "nomeSeduta": "Variante A",
@@ -164,81 +164,6 @@
           "serie": 4,
           "ripetizioni": 12,
           "carico": 52,
-          "tempoSecondi": null
-        }
-      ]
-    },
-    {
-      "data": "2026-11-30",
-      "tipo": "palestra",
-      "numeroCiclo": 2,
-      "nomeSeduta": "Variante B",
-      "serie": 4,
-      "repsRange": "6-12",
-      "stato": "Programmata",
-      "esercizi": [
-        {
-          "nome": "Cable rope Push down",
-          "gruppo": "Tricipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 13.5,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "French press cavo alto",
-          "gruppo": "Tricipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 13.5,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Panca presa stretta bilancere",
-          "gruppo": "Tricipiti",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 10,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Lat Machine presa larga",
-          "gruppo": "Dorsali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 45,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Lat Machine triangolo",
-          "gruppo": "Dorsali",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 45,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Leg Curl",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 29,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Leg press normale",
-          "gruppo": "Gambe",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 20,
-          "tempoSecondi": null
-        },
-        {
-          "nome": "Iperestensioni",
-          "gruppo": "Lombari",
-          "serie": 4,
-          "ripetizioni": 12,
-          "carico": 5,
           "tempoSecondi": null
         }
       ]
@@ -1042,5 +967,5 @@
       }
     ]
   },
-  "dataExport": "2026-11-27T15:33:02.368Z"
+  "dataExport": "2026-11-30T13:47:23.039Z"
 }
