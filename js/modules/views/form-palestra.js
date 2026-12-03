@@ -4,7 +4,7 @@
  *
  * Form post-sessione palestra (Task 8).
  *   8.1 → selezione esercizi dal catalogo + libera, serie/reps, carico,
- *         minuti tapis, pendenza max, RPE seduta
+ *         RPE seduta (la corsa su tapis si registra come esercizio)
  *   8.2 → persistenza in `sessioni_palestra` con struttura:
  *           gruppi: [ { gruppo, esercizi: [ { nome, serie, ripetizioni, carico } ] } ]
  *
@@ -733,31 +733,10 @@
       }
     }
 
-    // --- Tapis ---
-    var tapisMinutiField = buildNumeroField({
-      id: "form-palestra-tapis-min",
-      label: t("view.form_palestra.tapis_minuti_label"),
-      min: 0,
-      max: 120,
-      step: "1",
-    });
-    var tapisPendField = buildNumeroField({
-      id: "form-palestra-tapis-pend",
-      label: t("view.form_palestra.tapis_pendenza_label"),
-      min: 0,
-      max: 30,
-      step: "1",
-    });
-    var tapisSection = el("section", { class: "form-section" }, [
-      el("h3", {
-        class: "form-section-titolo",
-        text: t("view.form_palestra.tapis_titolo"),
-      }),
-      el("div", { class: "form-grid" }, [
-        tapisMinutiField.node,
-        tapisPendField.node,
-      ]),
-    ]);
+    // La sezione Tapis (minuti, pendenza) è stata rimossa dal form: la corsa
+    // si registra come esercizio. Nelle sessioni vecchie già salvate i valori
+    // restano: in modifica vengono conservati così come sono.
+    var tapisOriginali = { min: null, pend: null };
 
     // --- RPE + dolori + note ---
     var rpeLegendPalestra =
@@ -819,7 +798,6 @@
       el("div", { class: "form-grid" }, [dataField.node, statoGroup])
     );
     form.appendChild(eserciziSection);
-    form.appendChild(tapisSection);
     form.appendChild(altriCampi);
     form.appendChild(submitField);
 
@@ -847,8 +825,6 @@
             congelata: r.isFrozen(),
           };
         }),
-        tapisMin: tapisMinutiField.input.value,
-        tapisPend: tapisPendField.input.value,
         rpe: rpeField.input.value,
         doloriSede: doloriSedeField.input.value,
         doloriInt: doloriIntField.input.value,
@@ -900,8 +876,6 @@
     if (bozzaRipristinata) {
       if (bozza.data) dataField.input.value = bozza.data;
       if (bozza.stato === "Micro") radioMicro.checked = true;
-      tapisMinutiField.input.value = bozza.tapisMin || "";
-      tapisPendField.input.value = bozza.tapisPend || "";
       rpeField.input.value = bozza.rpe || "";
       doloriSedeField.input.value = bozza.doloriSede || "";
       doloriIntField.input.value = bozza.doloriInt || "";
@@ -1050,15 +1024,6 @@
         return;
       }
 
-      var tapisMin =
-        tapisMinutiField.input.value !== ""
-          ? Utils.parseNumero(tapisMinutiField.input.value)
-          : null;
-      var tapisPend =
-        tapisPendField.input.value !== ""
-          ? Utils.parseNumero(tapisPendField.input.value)
-          : null;
-
       var dolori = Utils.parseDolori(
         doloriSedeField.input.value,
         doloriIntField.input.value
@@ -1075,8 +1040,8 @@
         settimanaId: weekId || null,
         stato: radioMicro.checked ? "Micro" : "Completa",
         gruppi: payload.gruppi,
-        tapisMinuti: tapisMin != null ? Math.round(tapisMin) : null,
-        tapisPendenzaMax: tapisPend != null ? Math.round(tapisPend) : null,
+        tapisMinuti: tapisOriginali.min,
+        tapisPendenzaMax: tapisOriginali.pend,
         rpeSeduta: rpe,
         dolori: dolori,
         note: (noteField.input.value || "").trim(),
@@ -1185,8 +1150,6 @@
             });
             esercizi.length = 0;
             addRow();
-            tapisMinutiField.input.value = "";
-            tapisPendField.input.value = "";
             rpeField.input.value = "";
             doloriSedeField.input.value = "";
             doloriIntField.input.value = "";
@@ -1247,12 +1210,9 @@
           }
           if (esercizi.length === 0) addRow();
 
-          if (rec.tapisMinuti != null) {
-            tapisMinutiField.input.value = String(rec.tapisMinuti);
-          }
-          if (rec.tapisPendenzaMax != null) {
-            tapisPendField.input.value = String(rec.tapisPendenzaMax);
-          }
+          // Conserva i dati tapis di sessioni vecchie (il form non li mostra più).
+          tapisOriginali.min = rec.tapisMinuti != null ? rec.tapisMinuti : null;
+          tapisOriginali.pend = rec.tapisPendenzaMax != null ? rec.tapisPendenzaMax : null;
           rpeField.input.value =
             rec.rpeSeduta != null ? String(rec.rpeSeduta) : "";
           if (Array.isArray(rec.dolori) && rec.dolori.length > 0) {
