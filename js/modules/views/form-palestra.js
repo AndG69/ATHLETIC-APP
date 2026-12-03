@@ -4,7 +4,8 @@
  *
  * Form post-sessione palestra (Task 8).
  *   8.1 → selezione esercizi dal catalogo + libera, serie/reps, carico,
- *         RPE seduta (la corsa su tapis si registra come esercizio)
+ *         (RPE, dolori, note e tapis non sono più nel form: la corsa su
+ *         tapis si registra come esercizio)
  *   8.2 → persistenza in `sessioni_palestra` con struttura:
  *           gruppi: [ { gruppo, esercizi: [ { nome, serie, ripetizioni, carico } ] } ]
  *
@@ -736,51 +737,17 @@
     // La sezione Tapis (minuti, pendenza) è stata rimossa dal form: la corsa
     // si registra come esercizio. Nelle sessioni vecchie già salvate i valori
     // restano: in modifica vengono conservati così come sono.
-    var tapisOriginali = { min: null, pend: null };
-
-    // --- RPE + dolori + note ---
-    var rpeLegendPalestra =
-      global.MaranelloComponents &&
-      typeof global.MaranelloComponents.rpeLegendPopover === "function"
-        ? global.MaranelloComponents.rpeLegendPopover()
-        : null;
-
-    var rpeField = buildNumeroField({
-      id: "form-palestra-rpe",
-      label: t("view.form_palestra.rpe_label"),
-      min: 1,
-      max: 10,
-      step: "1",
-      required: true,
-      labelExtra: rpeLegendPalestra ? rpeLegendPalestra.node : null,
-    });
-    rpeField.input.required = true;
-
-    var doloriSedeField = buildTextField({
-      id: "form-palestra-dolori-sede",
-      label: t("view.form_palestra.dolori_sede_label"),
-      placeholder: "spalla dx, lombari",
-    });
-    var doloriIntField = buildTextField({
-      id: "form-palestra-dolori-int",
-      label: t("view.form_palestra.dolori_intensita_label"),
-      placeholder: "2, 1",
-    });
-
-    var noteField = buildTextarea({
-      id: "form-palestra-note",
-      label: t("view.form_palestra.note_label"),
-      rows: 3,
-    });
-
-    var altriCampi = el("section", { class: "form-section" }, [
-      el("div", { class: "form-grid" }, [
-        rpeField.node,
-        doloriSedeField.node,
-        doloriIntField.node,
-      ]),
-      noteField.node,
-    ]);
+    //
+    // Rimossi dal form anche RPE seduta, dolori e note. Le sessioni nuove li
+    // salvano vuoti; in modifica di una sessione vecchia i valori già presenti
+    // vengono conservati senza mostrarli.
+    var datiOriginali = {
+      tapisMin: null,
+      tapisPend: null,
+      rpe: null,
+      dolori: [],
+      note: "",
+    };
 
     // --- Submit ---
     var submitBtn = el("button", {
@@ -798,7 +765,6 @@
       el("div", { class: "form-grid" }, [dataField.node, statoGroup])
     );
     form.appendChild(eserciziSection);
-    form.appendChild(altriCampi);
     form.appendChild(submitField);
 
     mount.appendChild(form);
@@ -825,10 +791,6 @@
             congelata: r.isFrozen(),
           };
         }),
-        rpe: rpeField.input.value,
-        doloriSede: doloriSedeField.input.value,
-        doloriInt: doloriIntField.input.value,
-        note: noteField.input.value,
       };
     }
 
@@ -876,10 +838,6 @@
     if (bozzaRipristinata) {
       if (bozza.data) dataField.input.value = bozza.data;
       if (bozza.stato === "Micro") radioMicro.checked = true;
-      rpeField.input.value = bozza.rpe || "";
-      doloriSedeField.input.value = bozza.doloriSede || "";
-      doloriIntField.input.value = bozza.doloriInt || "";
-      noteField.input.value = bozza.note || "";
       // Segnala a chi apre il form (Settimana) di non sovrascrivere i valori.
       form.setAttribute("data-bozza-ripristinata", "1");
 
@@ -1017,18 +975,6 @@
         return;
       }
 
-      var rpe = Utils.parseNumero(rpeField.input.value);
-      if (rpe == null || rpe < 1 || rpe > 10 || !Number.isInteger(rpe)) {
-        setFeedback(feedbackEl, t("view.form_palestra.error_rpe"), "error");
-        rpeField.input.focus();
-        return;
-      }
-
-      var dolori = Utils.parseDolori(
-        doloriSedeField.input.value,
-        doloriIntField.input.value
-      );
-
       var dataIso = componiDataIso(dataField.input.value);
       var weekId = null;
       if (global.MaranelloOggiUtils) {
@@ -1040,11 +986,11 @@
         settimanaId: weekId || null,
         stato: radioMicro.checked ? "Micro" : "Completa",
         gruppi: payload.gruppi,
-        tapisMinuti: tapisOriginali.min,
-        tapisPendenzaMax: tapisOriginali.pend,
-        rpeSeduta: rpe,
-        dolori: dolori,
-        note: (noteField.input.value || "").trim(),
+        tapisMinuti: datiOriginali.tapisMin,
+        tapisPendenzaMax: datiOriginali.tapisPend,
+        rpeSeduta: datiOriginali.rpe,
+        dolori: datiOriginali.dolori,
+        note: datiOriginali.note,
         // Salva il numeroCiclo se passato dalle opzioni (es. dall'overlay Settimana)
         // per permettere il lookup dei carichi precedenti nella generazione del piano.
         numeroCiclo: options.numeroCiclo || null,
@@ -1150,10 +1096,6 @@
             });
             esercizi.length = 0;
             addRow();
-            rpeField.input.value = "";
-            doloriSedeField.input.value = "";
-            doloriIntField.input.value = "";
-            noteField.input.value = "";
             global.setTimeout(function clear() {
               if (feedbackEl.getAttribute("data-state") === "success") {
                 setFeedback(feedbackEl, "", "idle");
@@ -1210,24 +1152,13 @@
           }
           if (esercizi.length === 0) addRow();
 
-          // Conserva i dati tapis di sessioni vecchie (il form non li mostra più).
-          tapisOriginali.min = rec.tapisMinuti != null ? rec.tapisMinuti : null;
-          tapisOriginali.pend = rec.tapisPendenzaMax != null ? rec.tapisPendenzaMax : null;
-          rpeField.input.value =
-            rec.rpeSeduta != null ? String(rec.rpeSeduta) : "";
-          if (Array.isArray(rec.dolori) && rec.dolori.length > 0) {
-            doloriSedeField.input.value = rec.dolori
-              .map(function s(d) {
-                return d && d.sede ? d.sede : "";
-              })
-              .join(", ");
-            doloriIntField.input.value = rec.dolori
-              .map(function i(d) {
-                return d && d.intensita != null ? String(d.intensita) : "";
-              })
-              .join(", ");
-          }
-          noteField.input.value = rec.note || "";
+          // Conserva i dati di sessioni vecchie che il form non mostra più
+          // (tapis, RPE, dolori, note), così una modifica non li cancella.
+          datiOriginali.tapisMin = rec.tapisMinuti != null ? rec.tapisMinuti : null;
+          datiOriginali.tapisPend = rec.tapisPendenzaMax != null ? rec.tapisPendenzaMax : null;
+          datiOriginali.rpe = rec.rpeSeduta != null ? rec.rpeSeduta : null;
+          datiOriginali.dolori = Array.isArray(rec.dolori) ? rec.dolori : [];
+          datiOriginali.note = rec.note || "";
         })
         .catch(function onErr(err) {
           if (global.console && global.console.error) {

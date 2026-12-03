@@ -97,7 +97,10 @@ describe("MaranelloViews.FormPalestra — render e submit", () => {
     // La sezione Tapis è stata rimossa dal form.
     expect(mount.querySelector("#form-palestra-tapis-min")).toBeNull();
     expect(mount.querySelector("#form-palestra-tapis-pend")).toBeNull();
-    mount.querySelector("#form-palestra-rpe").value = "6";
+    // Anche RPE, dolori e note sono stati rimossi dal form.
+    expect(mount.querySelector("#form-palestra-rpe")).toBeNull();
+    expect(mount.querySelector("#form-palestra-dolori-sede")).toBeNull();
+    expect(mount.querySelector("#form-palestra-note")).toBeNull();
 
     const form = mount.querySelector('[data-testid="form-palestra"]');
     form.dispatchEvent(
@@ -136,7 +139,9 @@ describe("MaranelloViews.FormPalestra — render e submit", () => {
     ]);
     expect(rec.tapisMinuti).toBeNull();
     expect(rec.tapisPendenzaMax).toBeNull();
-    expect(rec.rpeSeduta).toBe(6);
+    expect(rec.rpeSeduta).toBeNull();
+    expect(rec.dolori).toEqual([]);
+    expect(rec.note).toBe("");
     expect(rec.stato).toBe("Completa");
   });
 
@@ -148,7 +153,7 @@ describe("MaranelloViews.FormPalestra — render e submit", () => {
     mount.querySelector(
       '[data-testid="form-palestra-rimuovi-esercizio"]'
     ).click();
-    mount.querySelector("#form-palestra-rpe").value = "5";
+    // RPE non è più nel form: nessun campo da compilare.
 
     const form = mount.querySelector('[data-testid="form-palestra"]');
     form.dispatchEvent(
@@ -189,7 +194,7 @@ describe("MaranelloViews.FormPalestra — render e submit", () => {
     row.querySelector('input[id$="-rip"]').value = "12";
     row.querySelector('input[id$="-carico"]').value = "15";
 
-    mount.querySelector("#form-palestra-rpe").value = "5";
+    // RPE non è più nel form: nessun campo da compilare.
     const form = mount.querySelector('[data-testid="form-palestra"]');
     form.dispatchEvent(
       new Event("submit", { cancelable: true, bubbles: true })
@@ -266,9 +271,19 @@ describe("MaranelloViews.FormPalestra — render e submit", () => {
     expect(first.querySelector('input[id$="-rip"]').value).toBe("10,10,9,8");
     expect(first.querySelector('input[id$="-carico"]').value).toBe("40");
 
-    expect(mount.querySelector("#form-palestra-rpe").value).toBe("6");
-    expect(mount.querySelector("#form-palestra-note").value).toBe(
-      "seduta 3x2 test"
-    );
+    // RPE e note non sono più mostrati...
+    expect(mount.querySelector("#form-palestra-rpe")).toBeNull();
+    expect(mount.querySelector("#form-palestra-note")).toBeNull();
+
+    // ...ma una modifica non deve cancellarli dalla sessione vecchia.
+    mount
+      .querySelector('[data-testid="form-palestra"]')
+      .dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+    await flush();
+    await flush();
+    await flush();
+    const dopo = await window.MaranelloStorage.get("sessioni_palestra", saved.id);
+    expect(dopo.rpeSeduta).toBe(6);
+    expect(dopo.note).toBe("seduta 3x2 test");
   });
 });
