@@ -668,6 +668,10 @@
               presetEsercizi: sessione.esercizi || [],
               presetGruppi: presetGruppi,
               numeroCiclo: sessione.numeroCiclo || null,
+              onReset: function () {
+                overlay.remove();
+                apriFormSessione(sessione, dataIso, mount);
+              },
             });
             // Pre-popola data e carichi
             prepopolaFormPalestra(formMount, sessione, dataIso, presetGruppi);
@@ -680,6 +684,10 @@
               presetData: dataIso,
               presetEsercizi: sessione.esercizi || [],
               numeroCiclo: sessione.numeroCiclo || null,
+              onReset: function () {
+                overlay.remove();
+                apriFormSessione(sessione, dataIso, mount);
+              },
             });
             prepopolaFormPalestra(formMount, sessione, dataIso, null);
           });
@@ -711,6 +719,10 @@
 
     /** Pre-popola il form palestra con gli esercizi e carichi dalla seduta. */
     function prepopolaFormPalestra(formMount, sessione, dataIso, presetGruppi) {
+      // Se il form ha ripristinato una registrazione in corso (bozza), i valori
+      // (anche degli esercizi già salvati/congelati) non vanno sovrascritti.
+      if (formMount.querySelector("[data-bozza-ripristinata]")) return;
+
       // Data
       var dataInput = formMount.querySelector("[type='date']");
       if (dataInput) dataInput.value = dataIso;

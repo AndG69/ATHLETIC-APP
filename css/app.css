@@ -1164,6 +1164,76 @@ body {
   background: var(--color-danger-bg);
 }
 
+.form-esercizio-remove-wrap {
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.form-esercizio-salva {
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-accent);
+  background: transparent;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-3);
+  min-height: var(--tap-min);
+  cursor: pointer;
+}
+
+.form-esercizio-salva:hover:not(:disabled) {
+  background: var(--color-accent-soft-bg);
+}
+
+.form-esercizio-salva:disabled {
+  color: var(--color-success);
+  border-color: var(--color-success);
+  cursor: default;
+}
+
+/* Esercizio salvato: congelato, non più modificabile. */
+.form-esercizio-congelato {
+  border-color: var(--color-success);
+  border-left-width: 4px;
+  opacity: 0.85;
+}
+
+.form-esercizio-congelato input:disabled,
+.form-esercizio-congelato select:disabled {
+  background: var(--color-bg-subtle);
+  color: var(--color-fg);
+  -webkit-text-fill-color: var(--color-fg);
+  opacity: 1;
+}
+
+.form-bozza-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-sm);
+  color: var(--color-success);
+  background: var(--color-success-bg);
+  border: 1px solid var(--color-success);
+  border-radius: var(--radius-md);
+}
+
+.form-bozza-scarta {
+  font: inherit;
+  font-size: var(--font-size-sm);
+  color: var(--color-danger);
+  background: transparent;
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-3);
+  min-height: var(--tap-min);
+  cursor: pointer;
+}
+
 .form-add-row {
   font: inherit;
   font-size: var(--font-size-md);

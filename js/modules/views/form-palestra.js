@@ -117,6 +117,34 @@
     node.setAttribute("data-state", stato || "idle");
   }
 
+  // ---------------------------------------------------------------------------
+  // Bozza registrazione (localStorage): sopravvive alla chiusura dell'overlay,
+  // al ricaricamento della pagina e alla chiusura dell'app.
+  // ---------------------------------------------------------------------------
+
+  function leggiBozza(key) {
+    try {
+      var raw = global.localStorage && global.localStorage.getItem(key);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      return parsed && parsed.v === 1 ? parsed : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function scriviBozza(key, bozza) {
+    try {
+      if (global.localStorage) global.localStorage.setItem(key, JSON.stringify(bozza));
+    } catch (e) { /* quota piena o storage non disponibile: ignora */ }
+  }
+
+  function cancellaBozza(key) {
+    try {
+      if (global.localStorage) global.localStorage.removeItem(key);
+    } catch (e) { /* ignora */ }
+  }
+
   function buildField(id, labelText, controlNode, hintText, labelExtra) {
     var label = el("label", { for: id, text: labelText });
     if (labelExtra) {
@@ -199,7 +227,7 @@
 
   var nextRowId = 0;
 
-  function buildEsercizioRow(onRemove, catalog, preset) {
+  function buildEsercizioRow(onRemove, catalog, preset, onSave) {
     var rowId = ++nextRowId;
     var ridPrefix = "form-palestra-r" + rowId;
 
@@ -353,6 +381,20 @@
       if (typeof onRemove === "function") onRemove(row);
     });
 
+    // Salva esercizio: congela la riga (non più modificabile) e registra
+    // l'avanzamento nella bozza, così non si perde se si esce dalla registrazione.
+    var saveBtn = el("button", {
+      type: "button",
+      class: "form-esercizio-salva",
+      "data-testid": "form-palestra-salva-esercizio",
+      text: "\uD83D\uDCBE Salva esercizio",
+    });
+    saveBtn.addEventListener("click", function onSaveClick() {
+      if (typeof onSave === "function") onSave(api);
+    });
+
+    var frozen = false;
+
     var row = el(
       "div",
       {
@@ -378,7 +420,7 @@
         ripField.node,
         caricoField.node,
         tempoField.node,
-        el("div", { class: "form-esercizio-remove-wrap" }, [removeBtn]),
+        el("div", { class: "form-esercizio-remove-wrap" }, [saveBtn, removeBtn]),
       ]
     );
 
@@ -451,9 +493,28 @@
       };
     }
 
-    return {
+    // Congela la riga: tutti i campi diventano non modificabili e la riga
+    // non può più essere rimossa.
+    function freeze() {
+      frozen = true;
+      row.classList.add("form-esercizio-congelato");
+      row.setAttribute("data-congelato", "1");
+      Array.prototype.forEach.call(
+        row.querySelectorAll("input, select, textarea"),
+        function lock(control) {
+          control.disabled = true;
+        }
+      );
+      saveBtn.disabled = true;
+      saveBtn.textContent = "\uD83D\uDD12 Salvato";
+      removeBtn.style.display = "none";
+    }
+
+    var api = {
       node: row,
       readValues: readValues,
+      freeze: freeze,
+      isFrozen: function isFrozen() { return frozen; },
       // Esposti per test / debug.
       _gruppoSelect: gruppoSelect,
       _nomeSelect: nomeSelect,
@@ -462,6 +523,7 @@
       _ripInput: ripField.input,
       _caricoInput: caricoField.input,
     };
+    return api;
   }
 
   // ---------------------------------------------------------------------------
@@ -565,7 +627,15 @@
     });
     var esercizi = [];
 
-    function addRow(preset) {
+    // Bozza della registrazione (solo per nuove sessioni, non in modifica):
+    // salvata sul dispositivo così, se si esce dalla modalità registra, al
+    // rientro si riparte da dove si era arrivati.
+    var draftKey = "maranello:bozza-palestra:" +
+      (options.presetData || "libero") + ":" + (options.numeroCiclo || 0);
+    var bozza = isEdit ? null : leggiBozza(draftKey);
+    var bozzaRipristinata = !!(bozza && Array.isArray(bozza.esercizi) && bozza.esercizi.length > 0);
+
+    function addRow(preset, congelata) {
       var rowObj = buildEsercizioRow(
         function onRemove(rowNode) {
           eserciziListEl.removeChild(rowNode);
@@ -573,12 +643,36 @@
             return r.node === rowNode;
           });
           if (idx >= 0) esercizi.splice(idx, 1);
+          sessioneConclusa = false;
+          salvaBozzaSubito();
         },
         catalog,
-        preset
+        preset,
+        function onSaveRow(r) {
+          var v = r.readValues();
+          var serie = Utils ? Utils.parseNumero(v.serieRaw) : null;
+          if (!v.nome) {
+            setFeedback(feedbackEl, t("view.form_palestra.error_esercizio_nome"), "error");
+            return;
+          }
+          if (serie == null || !Number.isInteger(serie) || serie < 1 || serie > 20) {
+            setFeedback(feedbackEl, t("view.form_palestra.error_serie"), "error");
+            return;
+          }
+          r.freeze();
+          sessioneConclusa = false;
+          salvaBozzaSubito();
+          setFeedback(feedbackEl, "Esercizio salvato: " + v.nome, "success");
+          global.setTimeout(function clear() {
+            if (feedbackEl.getAttribute("data-state") === "success") {
+              setFeedback(feedbackEl, "", "idle");
+            }
+          }, 2000);
+        }
       );
       esercizi.push(rowObj);
       eserciziListEl.appendChild(rowObj.node);
+      if (congelata) rowObj.freeze();
       return rowObj;
     }
 
@@ -608,7 +702,19 @@
     // Di default, se non in edit, aggiungiamo una riga.
     // Se presetGruppi è fornito (dall'overlay Settimana), crea le righe pre-compilate.
     if (!isEdit) {
-      if (options.presetGruppi && Array.isArray(options.presetGruppi)) {
+      if (bozzaRipristinata) {
+        // Ripristina righe (anche quelle già congelate) dalla bozza.
+        bozza.esercizi.forEach(function (b) {
+          addRow({
+            gruppo: b.gruppo,
+            nome: b.nome,
+            serie: b.serie,
+            ripetizioni: b.ripetizioni,
+            carico: b.carico,
+            tempoSecondi: b.tempo !== "" && b.tempo != null ? b.tempo : null,
+          }, !!b.congelata);
+        });
+      } else if (options.presetGruppi && Array.isArray(options.presetGruppi)) {
         options.presetGruppi.forEach(function (g) {
           (g.esercizi || []).forEach(function (es) {
             addRow({
@@ -718,6 +824,122 @@
     form.appendChild(submitField);
 
     mount.appendChild(form);
+
+    // -----------------------------------------------------------------
+    // Bozza: salvataggio automatico e ripristino
+    // -----------------------------------------------------------------
+
+    function costruisciBozza() {
+      return {
+        v: 1,
+        aggiornata: new Date().toISOString(),
+        data: dataField.input.value,
+        stato: radioMicro.checked ? "Micro" : "Completa",
+        esercizi: esercizi.map(function (r) {
+          var v = r.readValues();
+          return {
+            gruppo: v.gruppo,
+            nome: v.nome,
+            serie: v.serieRaw,
+            ripetizioni: v.ripetizioniRaw,
+            carico: v.caricoRaw,
+            tempo: v.tempoSecondiRaw,
+            congelata: r.isFrozen(),
+          };
+        }),
+        tapisMin: tapisMinutiField.input.value,
+        tapisPend: tapisPendField.input.value,
+        rpe: rpeField.input.value,
+        doloriSede: doloriSedeField.input.value,
+        doloriInt: doloriIntField.input.value,
+        note: noteField.input.value,
+      };
+    }
+
+    var bozzaTimer = null;
+    // Se la sessione è già stata salvata, non va più riscritta la bozza.
+    var sessioneConclusa = false;
+
+    function scriviBozzaOra() {
+      if (bozzaTimer) { global.clearTimeout(bozzaTimer); bozzaTimer = null; }
+      if (isEdit || sessioneConclusa) return;
+      scriviBozza(draftKey, costruisciBozza());
+    }
+
+    // Usata da pagehide/visibilitychange e dalle azioni sulle righe: ignora i
+    // form ormai rimossi dalla pagina, per non sovrascrivere la bozza di un
+    // form più recente con lo stesso identificativo.
+    function salvaBozzaSubito() {
+      if (!form.isConnected) return;
+      scriviBozzaOra();
+    }
+
+    function salvaBozzaDifferito() {
+      if (isEdit) return;
+      // Una nuova modifica dell'utente riapre la bozza (dopo un salvataggio
+      // sessione nel form standalone, che resta aperto e si azzera).
+      sessioneConclusa = false;
+      if (bozzaTimer) global.clearTimeout(bozzaTimer);
+      // Il timer scrive anche se nel frattempo l'overlay è stato chiuso,
+      // così l'ultima digitazione non va persa.
+      bozzaTimer = global.setTimeout(scriviBozzaOra, 300);
+    }
+
+    if (!isEdit) {
+      form.addEventListener("input", salvaBozzaDifferito);
+      form.addEventListener("change", salvaBozzaDifferito);
+      // Su mobile l'app può essere sospesa o chiusa in qualsiasi momento:
+      // al passaggio in background si salva subito.
+      global.addEventListener("pagehide", salvaBozzaSubito);
+      document.addEventListener("visibilitychange", function onVis() {
+        if (document.visibilityState === "hidden") salvaBozzaSubito();
+      });
+    }
+
+    // Ripristino dei campi non-esercizio.
+    if (bozzaRipristinata) {
+      if (bozza.data) dataField.input.value = bozza.data;
+      if (bozza.stato === "Micro") radioMicro.checked = true;
+      tapisMinutiField.input.value = bozza.tapisMin || "";
+      tapisPendField.input.value = bozza.tapisPend || "";
+      rpeField.input.value = bozza.rpe || "";
+      doloriSedeField.input.value = bozza.doloriSede || "";
+      doloriIntField.input.value = bozza.doloriInt || "";
+      noteField.input.value = bozza.note || "";
+      // Segnala a chi apre il form (Settimana) di non sovrascrivere i valori.
+      form.setAttribute("data-bozza-ripristinata", "1");
+
+      var nCongelati = esercizi.filter(function (r) { return r.isFrozen(); }).length;
+      var bannerBozza = el("div", {
+        class: "form-bozza-banner",
+        "data-testid": "form-palestra-bozza-banner",
+      }, [
+        el("span", {
+          text: "Registrazione ripresa da dove eri arrivato (" + nCongelati +
+            " esercizi salvati su " + esercizi.length + ").",
+        }),
+      ]);
+      var btnScarta = el("button", {
+        type: "button",
+        class: "form-bozza-scarta",
+        "data-testid": "form-palestra-bozza-scarta",
+        text: "Ricomincia da capo",
+      });
+      btnScarta.addEventListener("click", function onScarta() {
+        if (!global.confirm("Scartare la registrazione in corso? Gli esercizi salvati andranno persi.")) return;
+        sessioneConclusa = true; // evita che la bozza venga riscritta
+        if (bozzaTimer) { global.clearTimeout(bozzaTimer); bozzaTimer = null; }
+        cancellaBozza(draftKey);
+        // Riapre il form da zero.
+        if (typeof options.onReset === "function") {
+          options.onReset();
+        } else {
+          global.location.reload();
+        }
+      });
+      bannerBozza.appendChild(btnScarta);
+      form.insertBefore(bannerBozza, form.firstChild);
+    }
 
     // -----------------------------------------------------------------
     // Serializzazione gruppi / esercizi
@@ -874,6 +1096,13 @@
             : t("view.form_palestra.saved_ok");
           setFeedback(feedbackEl, msg, "success");
           submitBtn.disabled = false;
+
+          // Sessione salvata: la bozza non serve più.
+          if (!isEdit) {
+            sessioneConclusa = true;
+            if (bozzaTimer) { global.clearTimeout(bozzaTimer); bozzaTimer = null; }
+            cancellaBozza(draftKey);
+          }
 
           // Emette evento globale per aggiornare la vista Settimana
           try {
