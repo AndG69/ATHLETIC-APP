@@ -83,6 +83,14 @@
           "ripetizioni": 12,
           "carico": 5,
           "tempoSecondi": null
+        },
+        {
+          "nome": "Camminata",
+          "gruppo": "Corsa",
+          "serie": 1,
+          "ripetizioni": 3,
+          "carico": 0,
+          "tempoSecondi": 10
         }
       ]
     },
@@ -165,6 +173,14 @@
           "ripetizioni": 12,
           "carico": 52,
           "tempoSecondi": null
+        },
+        {
+          "nome": "Camminata",
+          "gruppo": "Corsa",
+          "serie": 1,
+          "ripetizioni": 3,
+          "carico": 0,
+          "tempoSecondi": 10
         }
       ]
     },
@@ -240,6 +256,14 @@
           "ripetizioni": 12,
           "carico": 5,
           "tempoSecondi": null
+        },
+        {
+          "nome": "Camminata",
+          "gruppo": "Corsa",
+          "serie": 1,
+          "ripetizioni": 3,
+          "carico": 0,
+          "tempoSecondi": 10
         }
       ]
     },
@@ -307,6 +331,14 @@
           "ripetizioni": 12,
           "carico": 52,
           "tempoSecondi": null
+        },
+        {
+          "nome": "Camminata",
+          "gruppo": "Corsa",
+          "serie": 1,
+          "ripetizioni": 3,
+          "carico": 0,
+          "tempoSecondi": 10
         }
       ]
     },
@@ -390,6 +422,14 @@
           "ripetizioni": 12,
           "carico": 10,
           "tempoSecondi": null
+        },
+        {
+          "nome": "Camminata",
+          "gruppo": "Corsa",
+          "serie": 1,
+          "ripetizioni": 3,
+          "carico": 0,
+          "tempoSecondi": 10
         }
       ]
     },
@@ -457,6 +497,14 @@
           "ripetizioni": 12,
           "carico": 10,
           "tempoSecondi": null
+        },
+        {
+          "nome": "Camminata",
+          "gruppo": "Corsa",
+          "serie": 1,
+          "ripetizioni": 3,
+          "carico": 0,
+          "tempoSecondi": 10
         }
       ]
     },
@@ -540,6 +588,14 @@
           "ripetizioni": 12,
           "carico": 15,
           "tempoSecondi": null
+        },
+        {
+          "nome": "Camminata",
+          "gruppo": "Corsa",
+          "serie": 1,
+          "ripetizioni": 3,
+          "carico": 0,
+          "tempoSecondi": 10
         }
       ]
     }
@@ -606,6 +662,14 @@
             "ripetizioni": 12,
             "carico": 52,
             "tempoSecondi": null
+          },
+          {
+            "nome": "Camminata",
+            "gruppo": "Corsa",
+            "serie": 1,
+            "ripetizioni": 3,
+            "carico": 0,
+            "tempoSecondi": 10
           }
         ]
       },
@@ -676,6 +740,14 @@
             "ripetizioni": 12,
             "carico": 5,
             "tempoSecondi": null
+          },
+          {
+            "nome": "Camminata",
+            "gruppo": "Corsa",
+            "serie": 1,
+            "ripetizioni": 3,
+            "carico": 0,
+            "tempoSecondi": 10
           }
         ]
       },
@@ -738,6 +810,14 @@
             "ripetizioni": 12,
             "carico": 52,
             "tempoSecondi": null
+          },
+          {
+            "nome": "Camminata",
+            "gruppo": "Corsa",
+            "serie": 1,
+            "ripetizioni": 3,
+            "carico": 0,
+            "tempoSecondi": 10
           }
         ]
       },
@@ -816,6 +896,14 @@
             "ripetizioni": 12,
             "carico": 10,
             "tempoSecondi": null
+          },
+          {
+            "nome": "Camminata",
+            "gruppo": "Corsa",
+            "serie": 1,
+            "ripetizioni": 3,
+            "carico": 0,
+            "tempoSecondi": 10
           }
         ]
       },
@@ -878,6 +966,14 @@
             "ripetizioni": 12,
             "carico": 10,
             "tempoSecondi": null
+          },
+          {
+            "nome": "Camminata",
+            "gruppo": "Corsa",
+            "serie": 1,
+            "ripetizioni": 3,
+            "carico": 0,
+            "tempoSecondi": 10
           }
         ]
       },
@@ -956,6 +1052,14 @@
             "ripetizioni": 12,
             "carico": 15,
             "tempoSecondi": null
+          },
+          {
+            "nome": "Camminata",
+            "gruppo": "Corsa",
+            "serie": 1,
+            "ripetizioni": 3,
+            "carico": 0,
+            "tempoSecondi": 10
           }
         ]
       }
@@ -977,7 +1081,8 @@
       "Addominali Inferiori",
       "Deltoidi anteriori",
       "Addominali laterali",
-      "Deltoidi laterali"
+      "Deltoidi laterali",
+      "Corsa"
     ],
     "esercizi": [
       {
@@ -1339,8 +1444,13 @@
         "nome": "Russian Twist",
         "gruppo": "Addominali",
         "tempo": false
+      },
+      {
+        "nome": "Camminata",
+        "gruppo": "Corsa",
+        "tempo": true
       }
     ]
   },
-  "dataExport": "2026-12-15T07:48:41.545Z"
+  "dataExport": "2026-12-15T07:55:52.271Z"
 }
